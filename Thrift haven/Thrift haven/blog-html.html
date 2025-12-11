@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blog | Thrift Haven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --bg-soft: #f3ece1;
+      --card-bg: #fff9f0;
+      --card-strong: #ffffff;
+      --primary: #3a0f14;
+      --text-main: #1f2933;
+      --text-soft: #6b7280;
+      --pill-bg: #fdf7ee;
+      --border-subtle: #e5ded3;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      --transition-fast: 160ms ease-out;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top left, #fcf5eb 0, var(--bg) 42%, #f3ece1 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER / NAVBAR ---------------------------------------- */
+
+    header {
+      width: 100%;
+      border-bottom: 1px solid rgba(209, 213, 219, 0.4);
+      background: rgba(247, 241, 232, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text-main {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-icon {
+      border-radius: var(--radius-pill);
+      padding: 7px 11px;
+      background: var(--pill-bg);
+      border: 1px solid rgba(209,213,219,.8);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-pill { position: relative; }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--primary);
+      color: #f9fafb;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 11px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .pill-signin {
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      border: none;
+      background: var(--primary);
+      color: #f9fafb;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(58,15,20,.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                  filter var(--transition-fast);
+    }
+
+    .pill-signin:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 26px rgba(58,15,20,.45);
+    }
+
+    .pill-signin:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(58,15,20,.3);
+      filter: brightness(.97);
+    }
+
+    /* MAIN ---------------------------------------------------- */
+
+    main { flex: 1; }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 32px;
+    }
+
+    .page-heading h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .page-heading p {
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 34rem;
+    }
+
+    .blog-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .blog-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      box-shadow: 0 14px 26px rgba(15,23,42,.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .blog-meta {
+      font-size: 11px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .blog-card h2 {
+      font-size: 17px;
+      color: var(--text-main);
+    }
+
+    .blog-card a.read {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #1d4ed8;
+    }
+
+    .blog-card a.read:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER -------------------------------------------------- */
+
+    footer {
+      border-top: 1px solid rgba(209, 213, 219, 0.6);
+      background: #2c0735;
+      color: #f9fafb;
+      margin-top: 24px;
+    }
+
+    .footer-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #e5e7eb;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .blog-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-shell { flex-wrap: wrap; gap: 10px 14px; }
+      .nav-links { display: none; }
+      .footer-shell { flex-direction: column; align-items: flex-start; }
+    }/* FOOTER STYLE – Professional 4-column layout */
+
+.footer-section {
+  background: linear-gradient(90deg, #2e032f 0%, #4c0835 50%, #2a0b1f 100%);
+  padding: 50px 20px 30px;
+  color: #fff;
+  margin-top: 40px;
+}
+
+.footer-columns {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  display: block;
+  color: #e8e8e8;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* BRAND COLUMN */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 40px;
+  height: 40px;
+  background: #ffffff40;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.footer-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.footer-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* SOCIALS */
+.footer-socials {
+  margin-top: 14px;
+  display: flex;
+  gap: 14px;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  background: #ffffff25;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+}
+
+.social-icon:hover {
+  background: #ffffff50;
+  transform: translateY(-3px);
+}
+
+/* BOTTOM TEXT */
+.footer-bottom {
+  max-width: 1120px;
+  margin: 40px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff30;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-shell">
+      <div class="nav-left">
+        <a href="index.html" class="brand-mark">TH</a>
+        <div class="brand-text-main">Thrift Haven</div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="cart.html" class="pill-icon cart-pill" aria-label="Cart">
+          <span class="icon">🛒</span>
+          <span>Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="signin.html" class="pill-signin">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell">
+      <div class="page-heading">
+        <h1>Thrift Journal</h1>
+        <p>Guides, tips and stories to help you get more wear out of what you already own.</p>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-meta">Wardrobe · Capsule</div>
+          <h2>How to build a capsule wardrobe from thrift finds</h2>
+          <p>
+            Start with the pieces you reach for every week, then layer in second-hand staples
+            that work across seasons. Here’s how to keep your rail small but hard-working.
+          </p>
+          <!-- ID = capsule -->
+          <a href="blog-post.html?id=capsule" class="read">Read more</a>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-meta">Behind the rail</div>
+          <h2>5 checks we do before listing any item</h2>
+          <p>
+            From seams and zips to fabric feel, these are the quality checks every piece
+            passes before it lands on Thrift Haven.
+          </p>
+          <!-- ID = checks -->
+          <a href="blog-post.html?id=checks" class="read">Read more</a>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-meta">Sustainability</div>
+          <h2>What one thrifted outfit really saves</h2>
+          <p>
+            A quick look at the water, energy and emissions behind a typical high-street fit
+            versus a carefully curated thrifted one.
+          </p>
+          <!-- ID = saves -->
+          <a href="blog-post.html?id=saves" class="read">Read more</a>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-meta">Care · Fabric</div>
+          <h2>Care tips to make your pieces last longer</h2>
+          <p>
+            Simple washing, drying and storage habits that keep denim, knits and cotton
+            favourites in rotation for years.
+          </p>
+          <!-- THIS is the one that must be exactly 'care' -->
+          <a href="blog-post.html?id=care" class="read">Read more</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function getCart() {
+      try {
+        const stored = localStorage.getItem("thriftHavenCart");
+        return stored ? JSON.parse(stored) : [];
+      } catch (e) { return []; }
+    }
+    function updateCartCount() {
+      const cart = getCart();
+      const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const el = document.getElementById("cart-count");
+      if (el) el.textContent = total;
+    }
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+  </script>
+  <footer class="footer-section">
+  <div class="footer-columns">
+
+    <!-- Column 1: Brand -->
+    <div class="footer-col">
+      <div class="footer-brand">
+        <div class="footer-logo">TH</div>
+        <div class="footer-name">Thrift Haven</div>
+      </div>
+
+      <p class="footer-desc">
+        A curated thrift marketplace built for conscious shoppers who want style without waste.
+      </p>
+
+      <!-- SOCIAL ICONS -->
+      <div class="footer-socials">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/iya_sumu?igsh=MWN5aHFzdXQ5aHdlcg%3D%3D&utm_source=qr"
+           target="_blank" aria-label="Instagram" class="social-icon">
+          <svg width="22" height="22" fill="none" stroke="white" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17" cy="7" r="1.3" fill="white"></circle>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/17UuuoeSNk/?mibextid=wwXIfr"
+           target="_blank" aria-label="Facebook" class="social-icon">
+          <svg width="22" height="22" fill="white" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2 1.3-4 4-4
+                     1.2 0 2 .1 2 .1v2.7h-1.1c-1.1 0-1.4.7-1.4 1.4V12H18l-.5 3h-2.6v7
+                     A10 10 0 0 0 22 12z"/>
+          </svg>
+        </a>
+
+        <!-- Twitter/X (Using Instagram link as per your request) -->
+        <a href="https://www.instagram.com/iya_sumu?igsh=MWN5aHFzdXQ5aHdlcg%3D%3D&utm_source=qr"
+           target="_blank" aria-label="Twitter" class="social-icon">
+          <svg width="22" height="22" fill="white" viewBox="0 0 24 24">
+            <path d="M18 2h-3l-3.6 5.3L8 2H2l6.7 9.7L2.3 22h3l4.2-6.2L14 22h6l-7.1-10.3L18 2z"/>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Column 2: Shop -->
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="shop.html#new">New in</a>
+      <a href="shop.html#trending">Trending now</a>
+      <a href="shop.html#denim">Vintage edits</a>
+      <a href="shop.html#capsule">£20 and under</a>
+    </div>
+
+    <!-- Column 3: About -->
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="about.html">Our story</a>
+      <a href="about.html#sustainability">Sustainability</a>
+      <a href="blog.html">Journal</a>
+    </div>
+
+    <!-- Column 4: Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Contact us</a>
+      <a href="contact.html#faq">FAQs</a>
+      <a href="contact.html#shipping">Shipping & returns</a>
+      <a href="contact.html#seller">Seller help</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom strip -->
+  <div class="footer-bottom">
+    ©️ 2025 Thrift Haven. All rights reserved.
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shop | Thrift Haven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --bg-soft: #f3ece1;
+      --card-bg: #fff9f0;
+      --card-strong: #ffffff;
+      --primary: #3a0f14;
+      --primary-soft: #f3e6e9;
+      --text-main: #1f2933;
+      --text-soft: #6b7280;
+      --pill-bg: #fdf7ee;
+      --border-subtle: #e5ded3;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      --transition-fast: 160ms ease-out;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top left, #fcf5eb 0, var(--bg) 42%, #f3ece1 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .hidden { display: none !important; }
+
+    /* HEADER / NAVBAR ----------------------------------------- */
+
+    header {
+      width: 100%;
+      border-bottom: 1px solid rgba(209, 213, 219, 0.4);
+      background: rgba(247, 241, 232, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text-main {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-icon {
+      border-radius: var(--radius-pill);
+      padding: 7px 11px;
+      background: var(--pill-bg);
+      border: 1px solid rgba(209, 213, 219, 0.8);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-icon span.icon { font-size: 15px; }
+
+    .cart-pill { cursor: pointer; position: relative; }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--primary);
+      color: #f9fafb;
+      border-radius: var(--radius-pill);
+      padding: 1px 6px;
+      font-size: 11px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .pill-signin {
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      border: none;
+      background: var(--primary);
+      color: #f9fafb;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 20px rgba(58, 15, 20, 0.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+    }
+
+    .pill-signin:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 26px rgba(58, 15, 20, 0.45);
+    }
+
+    .pill-signin:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(58, 15, 20, 0.3);
+      filter: brightness(0.97);
+    }
+
+    /* MAIN ---------------------------------------------------- */
+
+    main { flex: 1; }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 32px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .page-header h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 32rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .filter-pill {
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      background: #fff9f0;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .filter-pill.active {
+      background: #111827;
+      color: #f9fafb;
+      border-color: #111827;
+      transform: translateY(-1px);
+    }
+
+    /* CATEGORY SECTIONS -------------------------------------- */
+
+    .category-section {
+      margin-top: 26px;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .category-title {
+      font-size: 18px;
+    }
+
+    .category-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .category-badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+    }
+
+    /* PRODUCT GRID ------------------------------------------- */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .product-image {
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e5e7eb, #f9fafb);
+      height: 140px;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .product-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .product-meta span { white-space: nowrap; }
+
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    .price { font-weight: 600; }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      color: #4b5563;
+    }
+
+    .product-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      border-radius: var(--radius-pill);
+      padding: 7px 10px;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+      box-shadow: 0 8px 18px rgba(58, 15, 20, 0.25);
+    }
+
+    .btn-add:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 12px 22px rgba(58, 15, 20, 0.35);
+    }
+
+    .btn-outline {
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-size: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+      transform: translateY(-1px);
+    }
+
+    /* FOOTER (shared) ---------------------------------------- */
+
+    footer {
+      border-top: 1px solid rgba(209, 213, 219, 0.6);
+      background: #2c0735;
+      color: #f9fafb;
+      margin-top: 24px;
+    }
+
+    .footer-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* SIZE GUIDE MODAL --------------------------------------- */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px 16px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      font-size: 13px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 16px;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .size-table th,
+    .size-table td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 6px 4px;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    .size-table th {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .modal small {
+      color: var(--text-soft);
+      font-size: 11px;
+    }
+
+    /* RESPONSIVE --------------------------------------------- */
+
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-shell {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+      }
+      .nav-links { display: none; }
+      .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .footer-shell {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }/* FOOTER STYLE – Professional 4-column layout */
+
+.footer-section {
+  background: linear-gradient(90deg, #2e032f 0%, #4c0835 50%, #2a0b1f 100%);
+  padding: 50px 20px 30px;
+  color: #fff;
+  margin-top: 40px;
+}
+
+.footer-columns {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  display: block;
+  color: #e8e8e8;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* BRAND COLUMN */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 40px;
+  height: 40px;
+  background: #ffffff40;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.footer-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.footer-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* SOCIALS */
+.footer-socials {
+  margin-top: 14px;
+  display: flex;
+  gap: 14px;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  background: #ffffff25;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+}
+
+.social-icon:hover {
+  background: #ffffff50;
+  transform: translateY(-3px);
+}
+
+/* BOTTOM TEXT */
+.footer-bottom {
+  max-width: 1120px;
+  margin: 40px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff30;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-shell">
+      <div class="nav-left">
+        <a href="index.html" class="brand-mark">TH</a>
+        <div class="brand-text-main">Thrift Haven</div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="cart.html" class="pill-icon cart-pill" aria-label="Cart">
+          <span class="icon">🛒</span>
+          <span>Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="signin.html" class="pill-signin">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section class="shell">
+      <header class="page-header">
+        <div>
+          <h1>Shop all pieces</h1>
+          <p>
+            Browse every curated thrifted find from our verified sellers. Limited pieces –
+            once it’s gone, it’s gone.
+          </p>
+        </div>
+        <div class="filters">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="new">New in</button>
+          <button class="filter-pill" data-filter="denim">Denim</button>
+          <button class="filter-pill" data-filter="outerwear">Outerwear</button>
+          <button class="filter-pill" data-filter="accessories">Accessories</button>
+        </div>
+      </header>
+
+      <!-- DENIM -->
+      <section class="category-section" id="denim">
+        <div class="category-header">
+          <div>
+            <h2 class="category-title">Vintage denim</h2>
+            <p class="category-sub">
+              High–rise, relaxed fits and statement washes – all pre-loved, never basic.
+            </p>
+          </div>
+          <div class="category-badge">Best for everyday wear</div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" id="jeans-01" data-tags="denim,new">
+            <div class="product-image">
+              <img 
+      src="https://media.very.co.uk/i/very/WJ7JU_SQ1_0000000265_MID_WASH_MDf?$pdp_300x400_x2$&fmt=jpg"
+      alt="Vintage Wash Mom Jeans" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+  </div>
+            <div class="product-title">Vintage Wash Mom Jeans</div>
+            <div class="product-meta">
+              <span>Size M</span>
+              <span>High waist</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£24</span>
+              <span class="badge">4.8★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="jeans-01"
+                data-product-name="Vintage Wash Mom Jeans"
+                data-product-price="24"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="denim">
+                Size guide
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="denim">
+            <div class="product-image">
+          <img src="https://www.only.in/cdn/shop/files/902124001_g3_bd3f6342-3b44-44bf-8114-cf0e913d3104.jpg?v=1752845764&width=1080" 
+          alt="Light Wash Straight Jeans" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+            </div>
+            <div class="product-title">Light Wash Straight Jeans</div>
+            <div class="product-meta">
+              <span>Size S</span>
+              <span>Mid rise</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£21</span>
+              <span class="badge">4.6★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="jeans-02"
+                data-product-name="Light Wash Straight Jeans"
+                data-product-price="21"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="denim">
+                Size guide
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="denim">
+            <div class="product-image">
+          <img src="https://hrd-live.cdn.scayle.cloud/images/17f5e4cbd9b3323c301f500ee776d920.jpg?brightness=1&width=922&height=1230&quality=75&bg=ffffff" 
+          alt="Cropped Raw Hem Jeans" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+
+            </div>
+            <div class="product-title">Cropped Raw Hem Jeans</div>
+            <div class="product-meta">
+              <span>Size L</span>
+              <span>Relaxed fit</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£23</span>
+              <span class="badge">4.7★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="jeans-03"
+                data-product-name="Cropped Raw Hem Jeans"
+                data-product-price="23"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="denim">
+                Size guide
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BAGS / ACCESSORIES -->
+      <section class="category-section" id="bags">
+        <div class="category-header">
+          <div>
+            <h2 class="category-title">Statement bags</h2>
+            <p class="category-sub">
+              Tote, crossbody or mini – one detail-packed bag to elevate every outfit.
+            </p>
+          </div>
+          <div class="category-badge">Low–impact materials</div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" id="bag-01" data-tags="accessories,new">
+            <div class="product-image">
+              <img src="https://www.progresspackaging.co.uk/wp-content/uploads/2021/03/Progress-Packaging-Eco-Friendly-Canvas-Tote-Bag-For-Life-Design-Minimal-Limited-Edition-Environmentally-Friendly-Creative-Production-Manufacture-UK-02.jpg"
+              alt="Minimal Canvas Tote" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+            </div>
+            <div class="product-title">Minimal Canvas Tote</div>
+            <div class="product-meta">
+              <span>Organic cotton</span>
+              <span>Eco pick</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£14</span>
+              <span class="badge">4.7★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="bag-01"
+                data-product-name="Minimal Canvas Tote"
+                data-product-price="14"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline">More details</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="accessories">
+            <div class="product-image">
+              <img src="https://www.couplandleather.co.uk/cdn/shop/products/MP1_6268_grande.jpg?v=1636997578"
+              alt="Structured Faux Leather Bag" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+            </div>
+            <div class="product-title">Structured Faux Leather Bag</div>
+            <div class="product-meta">
+              <span>Chocolate brown</span>
+              <span>Crossbody</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£22</span>
+              <span class="badge">4.9★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="bag-02"
+                data-product-name="Structured Faux Leather Bag"
+                data-product-price="22"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline">More details</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="accessories">
+            <div class="product-image">
+              <img src="https://i.etsystatic.com/25279203/r/il/db4dac/6345319324/il_570xN.6345319324_netk.jpg"
+              alt="Mini Checkboard Shoulder bag" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+            </div> 
+            <div class="product-title">Mini Checkerboard Shoulder Bag</div>
+            <div class="product-meta">
+              <span>Patterned</span>
+              <span>Y2K vibe</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£18</span>
+              <span class="badge">4.5★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="bag-03"
+                data-product-name="Mini Checkerboard Shoulder Bag"
+                data-product-price="18"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline">More details</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SHIRTS / KNITWEAR -->
+      <section class="category-section" id="shirts">
+        <div class="category-header">
+          <div>
+            <h2 class="category-title">Curated shirts & knits</h2>
+            <p class="category-sub">
+              Oversized, tailored and printed pieces that make “just a shirt” feel styled.
+            </p>
+          </div>
+          <div class="category-badge">Mix &amp; match staples</div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" id="jumper-01" data-tags="outerwear,new">
+            <div class="product-image">
+              <img 
+              src="https://m.media-amazon.com/images/I/71my-6WI0fL._AC_UY1000_.jpg"
+              alt="Chunky Knit Jumper" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+        
+            </div>
+            <div class="product-title">Chunky Knit Jumper</div>
+            <div class="product-meta">
+              <span>Size L</span>
+              <span>Wool blend</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£19</span>
+              <span class="badge">5.0★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="jumper-01"
+                data-product-name="Chunky Knit Jumper"
+                data-product-price="19"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="tops">
+                Size guide
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="outerwear">
+            <div class="product-image">
+               <img 
+              src="https://i.etsystatic.com/15893495/r/il/ee3c44/2273463164/il_fullxfull.2273463164_nuwv.jpg"
+              alt="Oversized Linen Shirt" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+        
+            </div>
+            <div class="product-title">Oversized Linen Shirt</div>
+            <div class="product-meta">
+              <span>Size M</span>
+              <span>100% linen</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£20</span>
+              <span class="badge">4.8★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="shirt-01"
+                data-product-name="Oversized Linen Shirt"
+                data-product-price="20"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="tops">
+                Size guide
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="outerwear">
+            <div class="product-image">
+            <img 
+              src="https://www.therange.co.uk/media/6/4/1682671284_12_5053.jpg"
+              alt="Stripped Button-up Shirt" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+        
+            </div>
+            <div class="product-title">Striped Button-Up Shirt</div>
+            <div class="product-meta">
+              <span>Size S</span>
+              <span>Relaxed fit</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£17</span>
+              <span class="badge">4.6★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="shirt-02"
+                data-product-name="Striped Button-Up Shirt"
+                data-product-price="17"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="tops">
+                Size guide
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CAPSULE -->
+      <section class="category-section" id="capsule">
+        <div class="category-header">
+          <div>
+            <h2 class="category-title">Capsule picks</h2>
+            <p class="category-sub">
+              Build a small, versatile wardrobe you actually wear – every piece earns its space.
+            </p>
+          </div>
+          <div class="category-badge">Curated capsule edit</div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-tags="outerwear,new">
+            <div class="product-image">
+              <img 
+              src="https://9f8e62d4.delivery.rocketcdn.me/wp-content/uploads/2024/01/Trench-Coats-Classic-and-Historic-Menswear.jpg"
+              alt="Classic Trench Coat" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+        
+            </div>
+            <div class="product-title">Classic Trench Coat</div>
+            <div class="product-meta">
+              <span>Size M</span>
+              <span>Water resistant</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£39</span>
+              <span class="badge">4.8★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="capsule-03"
+                data-product-name="Classic Trench Coat"
+                data-product-price="39"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="outerwear">
+                Size guide
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="outerwear">
+            <div class="product-image">
+               <img 
+              src="https://media3.newlookassets.com/i/newlook/901218601M2/womens/clothing/trousers/black-tailored-slim-fit-trousers.jpg?strip=true&qlt=50&w=720"
+              alt="Tailored Black Trousers" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+        
+            </div>
+            <div class="product-title">Tailored Black Trousers</div>
+            <div class="product-meta">
+              <span>Size M</span>
+              <span>Full length</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£26</span>
+              <span class="badge">5.0★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="capsule-01"
+                data-product-name="Tailored Black Trousers"
+                data-product-price="26"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="bottoms">
+                Size guide
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card" data-tags="outerwear">
+            <div class="product-image">
+              <img 
+              src="https://www.swagify.com/blog/wp-content/uploads/2024/05/Boxy-Fit-T-Shirt-in-white-color.jpg"
+              alt="Boxy White Tee" style="width:100% ;height:150px; object-fit:cover;object-position:top;">
+        
+            </div>
+            <div class="product-title">Boxy White Tee</div>
+            <div class="product-meta">
+              <span>Organic cotton</span>
+              <span>Everyday essential</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price">£12</span>
+              <span class="badge">4.9★</span>
+            </div>
+            <div class="product-actions">
+              <button
+                class="btn-add"
+                data-product-id="capsule-02"
+                data-product-name="Boxy White Tee"
+                data-product-price="12"
+              >
+                Add to cart
+              </button>
+              <button class="btn-outline size-guide-btn" data-guide="tops">
+                Size guide
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- CART + FILTERS + SIZE GUIDE LOGIC -->
+  <script>
+    // ----- CART -----
+    function getCart() {
+      try {
+        const stored = localStorage.getItem("thriftHavenCart");
+        return stored ? JSON.parse(stored) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem("thriftHavenCart", JSON.stringify(cart));
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const el = document.getElementById("cart-count");
+      if (el) el.textContent = total;
+    }
+
+    function addToCart(product) {
+      const cart = getCart();
+      const existing = cart.find((item) => item.id === product.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      saveCart(cart);
+      updateCartCount();
+    }
+
+    // ----- FILTERS -----
+    function setupFilters() {
+      const buttons = document.querySelectorAll(".filter-pill");
+      const cards = document.querySelectorAll(".product-card");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.dataset.filter;
+
+          cards.forEach((card) => {
+            const tags = (card.dataset.tags || "").split(",");
+            if (
+              filter === "all" ||
+              tags.includes(filter)
+            ) {
+              card.classList.remove("hidden");
+            } else if (filter === "new" && tags.includes("new")) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+
+          window.scrollTo({ top: document.querySelector(".shell").offsetTop - 60, behavior: "smooth" });
+        });
+      });
+    }
+
+    // ----- SIZE GUIDE MODAL -----
+    function showSizeGuide(type) {
+      const guides = {
+        denim: [
+          ["UK 6–8", "Waist 24–26\"", "Hips 34–36\""],
+          ["UK 10–12", "Waist 27–29\"", "Hips 37–39\""],
+          ["UK 14–16", "Waist 30–33\"", "Hips 40–43\""],
+        ],
+        tops: [
+          ["UK 6–8", "Bust 30–33\"", "Regular fit"],
+          ["UK 10–12", "Bust 34–37\"", "Relaxed fit"],
+          ["UK 14–16", "Bust 38–41\"", "Boxy fit"],
+        ],
+        bottoms: [
+          ["UK 8", "Waist 26–27\"", "Inside leg 30\""],
+          ["UK 10–12", "Waist 28–30\"", "Inside leg 30–31\""],
+          ["UK 14", "Waist 31–33\"", "Inside leg 31\""],
+        ],
+        outerwear: [
+          ["UK S", "Best for UK 6–8", "Layer over 1 knit"],
+          ["UK M", "Best for UK 10–12", "Layer over 2 knits"],
+          ["UK L", "Best for UK 14–16", "Roomy fit"],
+        ],
+      };
+
+      const rows = guides[type] || guides["tops"];
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "modal-backdrop";
+      backdrop.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h2>Size guide</h2>
+            <button class="modal-close" aria-label="Close">×</button>
+          </div>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Label</th>
+                <th>Measurements</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (r) =>
+                    `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+          <small>
+            Measurements are approximate and based on how we’d style each piece.
+            For oversized fits, size up for extra slouch.
+          </small>
+        </div>
+      `;
+
+      document.body.appendChild(backdrop);
+
+      const close = () => backdrop.remove();
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) close();
+      });
+      backdrop.querySelector(".modal-close").addEventListener("click", close);
+    }
+
+    function setupSizeGuides() {
+      document.querySelectorAll(".size-guide-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.dataset.guide || "tops";
+          showSizeGuide(type);
+        });
+      });
+    }
+
+    // ----- INIT -----
+    document.addEventListener("DOMContentLoaded", () => {
+      updateCartCount();
+
+      document.querySelectorAll(".btn-add").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const product = {
+            id: btn.dataset.productId,
+            name: btn.dataset.productName,
+            price: Number(btn.dataset.productPrice),
+          };
+          addToCart(product);
+          btn.textContent = "Added ✓";
+          setTimeout(() => (btn.textContent = "Add to cart"), 1000);
+        });
+      });
+
+      setupFilters();
+      setupSizeGuides();
+    });
+  </script>
+  <footer class="footer-section">
+  <div class="footer-columns">
+
+    <!-- Column 1: Brand -->
+    <div class="footer-col">
+      <div class="footer-brand">
+        <div class="footer-logo">TH</div>
+        <div class="footer-name">Thrift Haven</div>
+      </div>
+
+      <p class="footer-desc">
+        A curated thrift marketplace built for conscious shoppers who want style without waste.
+      </p>
+
+      <!-- SOCIAL ICONS -->
+      <div class="footer-socials">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/iya_sumu?igsh=MWN5aHFzdXQ5aHdlcg%3D%3D&utm_source=qr"
+           target="_blank" aria-label="Instagram" class="social-icon">
+          <svg width="22" height="22" fill="none" stroke="white" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17" cy="7" r="1.3" fill="white"></circle>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/17UuuoeSNk/?mibextid=wwXIfr"
+           target="_blank" aria-label="Facebook" class="social-icon">
+          <svg width="22" height="22" fill="white" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2 1.3-4 4-4
+                     1.2 0 2 .1 2 .1v2.7h-1.1c-1.1 0-1.4.7-1.4 1.4V12H18l-.5 3h-2.6v7
+                     A10 10 0 0 0 22 12z"/>
+          </svg>
+        </a>
+
+        <!-- Twitter/X (Using Instagram link as per your request) -->
+        <a href="https://www.instagram.com/iya_sumu?igsh=MWN5aHFzdXQ5aHdlcg%3D%3D&utm_source=qr"
+           target="_blank" aria-label="Twitter" class="social-icon">
+          <svg width="22" height="22" fill="white" viewBox="0 0 24 24">
+            <path d="M18 2h-3l-3.6 5.3L8 2H2l6.7 9.7L2.3 22h3l4.2-6.2L14 22h6l-7.1-10.3L18 2z"/>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Column 2: Shop -->
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="shop.html#new">New in</a>
+      <a href="shop.html#trending">Trending now</a>
+      <a href="shop.html#denim">Vintage edits</a>
+      <a href="shop.html#capsule">£20 and under</a>
+    </div>
+
+    <!-- Column 3: About -->
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="about.html">Our story</a>
+      <a href="about.html#sustainability">Sustainability</a>
+      <a href="blog.html">Journal</a>
+    </div>
+
+    <!-- Column 4: Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Contact us</a>
+      <a href="contact.html#faq">FAQs</a>
+      <a href="contact.html#shipping">Shipping & returns</a>
+      <a href="contact.html#seller">Seller help</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom strip -->
+  <div class="footer-bottom">
+    ©️ 2025 Thrift Haven. All rights reserved.
+  </div>
+</footer>
+</body>
+</html>
